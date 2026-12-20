@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KremVault — คอมมูนิตี้และตลาดค้าขายไอเทมเกม</title>
+  <meta name="description" content="ตลาดซื้อขายแลกเปลี่ยนไอเทมเกมและคอมมูนิตี้เกมเมอร์ ซื้อผ่านตะกร้าหรือทักแชทต่อรองได้ทันที" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fbf7ef;
+      --surface: #ffffff;
+      --surface-alt: #f4ede0;
+      --ink: #1d1b16;
+      --muted: #6c6455;
+      --border: #e6dccb;
+      --accent: #a67c37;
+      --accent-hover: #8d682c;
+      --accent-soft: #f5ebd8;
+      --success: #2c6e49;
+      --danger: #b43c32;
+      --radius-sm: 10px;
+      --radius: 16px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 2px 8px rgba(29, 27, 22, 0.05);
+      --shadow: 0 12px 32px rgba(29, 27, 22, 0.08);
+      --font-sans: "IBM Plex Sans Thai", system-ui, -apple-system, sans-serif;
+      --font-display: "Playfair Display", "IBM Plex Sans Thai", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 8px;
+      background: var(--ink); color: var(--bg);
+      padding: 10px 16px; border-radius: var(--radius-sm); z-index: 1000;
+    }
+    .skip-link:focus { left: 12px; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* Sticky Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(251, 247, 239, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; height: 68px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--ink); font-weight: 700; font-size: 1.2rem;
+      font-family: var(--font-display);
+    }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--ink); color: var(--bg);
+      display: grid; place-items: center; font-size: 1rem;
+    }
+    .search-wrap {
+      flex: 1; max-width: 420px; position: relative;
+    }
+    .search-wrap input {
+      width: 100%; height: 42px; padding: 0 38px 0 40px;
+      border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); font-family: inherit; font-size: 0.95rem;
+      color: var(--ink);
+    }
+    .search-icon {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      color: var(--muted); pointer-events: none;
+    }
+    .clear-btn {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      border: none; background: transparent; color: var(--muted);
+      cursor: pointer; font-size: 1.1rem; display: none; width: 28px; height: 28px;
+    }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+
+    /* Buttons */
+    .btn {
+      height: 42px; padding: 0 18px; border-radius: 999px;
+      border: 1px solid transparent; font-family: inherit;
+      font-weight: 600; font-size: 0.95rem; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--ink); color: var(--bg); }
+    .btn-primary:hover { background: #332e25; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: var(--accent-hover); }
+    .btn-ghost { background: transparent; border-color: var(--border); color: var(--ink); }
+    .btn-ghost:hover { background: var(--surface-alt); }
+    .cart-count {
+      background: var(--accent); color: #fff; font-size: 0.75rem;
+      min-width: 20px; height: 20px; border-radius: 999px;
+      display: inline-grid; place-items: center; padding: 0 6px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 36px;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center;
+    }
+    .eyebrow {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent-hover);
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 14px;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.2;
+      margin-bottom: 14px;
+    }
+    .hero p { color: var(--muted); font-size: 1.05rem; max-width: 52ch; margin-bottom: 24px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow);
+    }
+    .hero-card-badge {
+      font-size: 0.8rem; color: var(--success); font-weight: 600; margin-bottom: 8px;
+    }
+    .hero-card h2 { font-size: 1.25rem; margin-bottom: 6px; }
+    .hero-card-meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+    .hero-price { font-size: 1.5rem; font-weight: 700; color: var(--accent-hover); }
+
+    /* Tabs */
+    .tabs {
+      display: flex; gap: 8px; border-bottom: 1px solid var(--border);
+      margin: 12px 0 28px; overflow-x: auto; padding-bottom: 1px;
+    }
+    .tab-btn {
+      padding: 12px 20px; background: transparent; border: none;
+      border-bottom: 2px solid transparent; font-family: inherit;
+      font-size: 1rem; font-weight: 600; color: var(--muted); cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn[aria-selected="true"] {
+      color: var(--ink); border-bottom-color: var(--accent);
+    }
+
+    /* Grid */
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .card-art {
+      height: 140px; background: var(--surface-alt);
+      display: grid; place-items: center; font-size: 2.5rem;
+      position: relative;
+    }
+    .rarity {
+      position: absolute; top: 12px; left: 12px;
+      font-size: 0.75rem; font-weight: 600; padding: 3px 10px;
+      border-radius: 999px; background: var(--surface); border: 1px solid var(--border);
+    }
+    .card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .card-title { font-size: 1.05rem; font-weight: 600; }
+    .card-seller { font-size: 0.85rem; color: var(--muted); }
+    .card-price { font-size: 1.2rem; font-weight: 700; color: var(--accent-hover); margin-top: auto; }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .card-actions .btn { height: 38px; padding: 0 10px; font-size: 0.88rem; }
+
+    /* Feed */
+    .feed-list { display: flex; flex-direction: column; gap: 16px; max-width: 720px; }
+    .post {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm);
+    }
+    .post-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--accent-soft); color: var(--accent-hover);
+      display: grid; place-items: center; font-weight: 700;
+    }
+    .post-meta { font-size: 0.85rem; color: var(--muted); }
+    .post-actions { display: flex; gap: 10px; margin-top: 14px; }
+    .like-btn.liked { color: var(--danger); border-color: #ebc2be; background: #fdf2f1; }
+
+    /* Leaderboard Table */
+    .table-wrap {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow-x: auto; box-shadow: var(--shadow-sm);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 480px; }
+    th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { font-size: 0.85rem; color: var(--muted); background: var(--surface-alt); }
+    td.num, th.num { text-align: right; }
+
+    /* Empty state */
+    .empty {
+      text-align: center; padding: 56px 20px; background: var(--surface);
+      border: 1px dashed var(--border); border-radius: var(--radius);
+      color: var(--muted);
+    }
+    .empty h3 { color: var(--ink); margin-bottom: 6px; }
+
+    /* Drawer / Modal */
+    .scrim {
+      position: fixed; inset: 0; background: rgba(29, 27, 22, 0.45);
+      z-index: 100; display: none; justify-content: flex-end;
+    }
+    .scrim.open { display: flex; }
+    .drawer {
+      width: 100%; max-width: 400px; height: 100%;
+      background: var(--surface); padding: 24px;
+      display: flex; flex-direction: column; gap: 16px;
+      box-shadow: var(--shadow);
+    }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; }
+    .cart-items { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    .cart-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+    }
+    .stepper { display: flex; align-items: center; gap: 8px; }
+    .stepper button {
+      width: 30px; height: 30px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--bg); cursor: pointer;
+    }
+    .modal-scrim {
+      position: fixed; inset: 0; background: rgba(29, 27, 22, 0.45);
+      z-index: 110; display: none; place-items: center; padding: 16px;
+    }
+    .modal-scrim.open { display: grid; }
+    .modal {
+      width: 100%; max-width: 420px; background: var(--surface);
+      border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow);
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 0.9rem; font-weight: 600; }
+    .pw-wrap { position: relative; }
+    .field input {
+      width: 100%; height: 44px; padding: 0 14px;
+      border-radius: var(--radius-sm); border: 1px solid var(--border);
+      font-family: inherit; font-size: 1rem; background: var(--bg);
+    }
+    .pw-toggle {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      background: transparent; border: none; cursor: pointer; font-size: 1.1rem;
+    }
+    .field-error { color: var(--danger); font-size: 0.85rem; min-height: 18px; }
+
+    /* Toast */
+    .toast-area {
+      position: fixed; bottom: 20px; right: 20px; z-index: 200;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .toast {
+      background: var(--ink); color: var(--bg); padding: 12px 18px;
+      border-radius: var(--radius-sm); box-shadow: var(--shadow);
+      font-size: 0.92rem; animation: pop 0.2s ease-out;
+    }
+    @keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    footer {
+      margin-top: auto; border-top: 1px solid var(--border);
+      padding: 28px 0; color: var(--muted); font-size: 0.9rem;
+    }
+    .footer-inner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+    .footer-links { display: flex; gap: 16px; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--ink); text-decoration: underline; }
+
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; padding-top: 28px; }
+      .header-inner { flex-wrap: wrap; height: auto; padding: 12px 0; }
+      .search-wrap { order: 3; max-width: 100%; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">ข้ามไปยังเนื้อหาหลัก</a>
+
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">K</span>
+        <span>KremVault</span>
+      </a>
+
+      <div class="search-wrap" role="search">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="searchInput" type="search" placeholder="ค้นหาไอเทม ชื่อเกม หรือโพสต์..." aria-label="ค้นหาไอเทม" />
+        <button id="clearSearch" class="clear-btn" type="button" aria-label="ล้างคำค้น">×</button>
+      </div>
+
+      <div class="header-actions">
+        <button id="loginOpenBtn" class="btn btn-ghost" type="button">เข้าสู่ระบบ</button>
+        <button id="cartOpenBtn" class="btn btn-primary" type="button">
+          ตะกร้า <span id="cartCount" class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">คอมมูนิตี้ &amp; ตลาดค้าขายไอเทม</span>
+        <h1>ซื้อขายไอเทมเกมอย่างมั่นใจ ในบรรยากาศที่สบายตา</h1>
+        <p>รวมสองวิธีไว้ในที่เดียว — กดใส่ตะกร้าสั่งซื้อได้ทันที หรือทักแชทต่อรองกับผู้ขายที่ยืนยันตัวตนแล้ว</p>
+        <div class="hero-cta">
+          <a href="#catalog" class="btn btn-accent">เลือกดูไอเทม</a>
+          <button id="heroFeedBtn" class="btn btn-ghost" type="button">เปิดฟีดคอมมูนิตี้</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-badge">● แนะนำประจำวัน · ยืนยันตัวตนแล้ว</div>
+        <h2>ดาบสุริยันทองคำ (Limited Skin)</h2>
+        <div class="hero-card-meta">เกม: Aether Online · ผู้ขาย: MiraShop ★ 4.9</div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="hero-price">฿1,290</span>
+          <button class="btn btn-primary" type="button" onclick="addToCart('item-1')">เพิ่มลงตะกร้า</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="catalog" class="tabs" role="tablist" aria-label="หมวดหมู่หลัก">
+      <button class="tab-btn" role="tab" aria-selected="true" data-tab="market">ตลาดไอเทม</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="feed">ฟีดชุมชน</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="leaderboard">อันดับผู้ขายน่าเชื่อถือ</button>
+    </div>
+
+    <section id="panel-market" role="tabpanel">
+      <div id="marketGrid" class="grid"></div>
+      <div id="marketEmpty" class="empty" hidden>
+        <h3>ไม่พบไอเทมที่ค้นหา</h3>
+        <p>ลองใช้คำค้นอื่น หรือล้างตัวกรองเพื่อดูรายการทั้งหมด</p>
+      </div>
+    </section>
+
+    <section id="panel-feed" role="tabpanel" hidden>
+      <div id="feedList" class="feed-list"></div>
+    </section>
+
+    <section id="panel-leaderboard" role="tabpanel" hidden>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>อันดับ</th>
+              <th>ผู้ขาย / ร้านค้า</th>
+              <th>เกมหลัก</th>
+              <th class="num">คะแนน</th>
+              <th class="num">ดีลสำเร็จ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>#1</td><td>MiraShop</td><td>Aether Online</td><td class="num">★ 4.95</td><td class="num">1,240</td></tr>
+            <tr><td>#2</td><td>KaitoVault</td><td>Starforge</td><td class="num">★ 4.91</td><td class="num">986</td></tr>
+            <tr><td>#3</td><td>NanaItems</td><td>Luna Craft</td><td class="num">★ 4.88</td><td class="num">742</td></tr>
+            <tr><td>#4</td><td>SoraTrade</td><td>Aether Online</td><td class="num">★ 4.85</td><td class="num">615</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 KremVault — สร้างด้วยโปรโตคอล Start-ProJect-Now</span>
+      <div class="footer-links">
+        <a href="#privacy" onclick="toast('หน้าเงื่อนไขความเป็นส่วนตัว (ตัวอย่าง)')">ความเป็นส่วนตัว</a>
+        <a href="#terms" onclick="toast('หน้าข้อกำหนดการใช้งาน (ตัวอย่าง)')">ข้อกำหนดการใช้งาน</a>
+        <a href="#contact" onclick="toast('ติดต่อฝ่ายดูแลคอมมูนิตี้: support@kremvault.example')">ติดต่อเรา</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div id="cartScrim" class="scrim" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-label="ตะกร้าสินค้า">
+      <div class="drawer-head">
+        <h2>ตะกร้าสินค้า</h2>
+        <button class="btn btn-ghost" type="button" onclick="closeCart()">ปิด</button>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+      <div style="border-top:1px solid var(--border); padding-top:14px;">
+        <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:12px;">
+          <span>ยอดรวม</span>
+          <span id="cartTotal">฿0</span>
+        </div>
+        <button id="checkoutBtn" class="btn btn-accent" style="width:100%;" type="button" onclick="checkout()">สั่งซื้อเลย</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Login Modal -->
+  <div id="loginScrim" class="modal-scrim" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="เข้าสู่ระบบ">
+      <div class="drawer-head" style="margin-bottom:16px;">
+        <h2>เข้าสู่ระบบ</h2>
+        <button class="btn btn-ghost" type="button" onclick="closeLogin()">ปิด</button>
+      </div>
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="emailInput">อีเมล</label>
+          <input id="emailInput" type="email" autocomplete="email" placeholder="you@example.com" />
+          <div id="emailError" class="field-error" role="alert"></div>
+        </div>
+        <div class="field">
+          <label for="pwInput">รหัสผ่าน</label>
+          <div class="pw-wrap">
+            <input id="pwInput" type="password" autocomplete="current-password" placeholder="อย่างน้อย 6 ตัวอักษร" />
+            <button id="pwToggle" class="pw-toggle" type="button" aria-label="แสดงรหัสผ่าน" aria-pressed="false">👁</button>
+          </div>
+          <div id="pwError" class="field-error" role="alert"></div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" type="submit">เข้าสู่ระบบ</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastArea" class="toast-area" role="status" aria-live="polite"></div>
+
+  <script>
+    const ITEMS = [
+      { id: "item-1", name: "ดาบสุริยันทองคำ", game: "Aether Online", seller: "MiraShop", price: 1290, rarity: "Limited", icon: "⚔️" },
+      { id: "item-2", name: "ชุดคลุมนักปราชญ์สีครีม", game: "Starforge", seller: "KaitoVault", price: 650, rarity: "Epic", icon: "🧥" },
+      { id: "item-3", name: "ปีกขนนกแสงจันทร์", game: "Luna Craft", seller: "NanaItems", price: 890, rarity: "Rare", icon: "🪽" },
+      { id: "item-4", name: "แพ็กเหรียญทอง 5,000 G", game: "Aether Online", seller: "SoraTrade", price: 320, rarity: "Bundle", icon: "🪙" },
+      { id: "item-5", name: "สัตว์เลี้ยงจิ้งจอกทะเลทราย", game: "Starforge", seller: "KaitoVault", price: 490, rarity: "Rare", icon: "🦊" },
+      { id: "item-6", name: "คัมภีร์เสริมพลังระดับ V", game: "Luna Craft", seller: "MiraShop", price: 180, rarity: "Uncommon", icon: "📜" }
+    ];
+
+    const POSTS = [
+      { id: "p1", author: "MiraShop", initials: "MS", time: "12 นาทีที่แล้ว", text: "อัปเดตสต็อกดาบสุริยันทองคำรอบเย็น 3 ชิ้นสุดท้ายครับ ทักแชทต่อรองราคาได้หรือกดผ่านตะกร้าได้เลย", likes: 24, liked: false },
+      { id: "p2", author: "NanaItems", initials: "NI", time: "1 ชั่วโมงที่แล้ว", text: "มีใครตามหาชุดคลุมสีครีมเซ็ตใหม่ของ Starforge ไหมคะ แลกกับปีกขนนกได้นะคะ", likes: 11, liked: false }
+    ];
+
+    const cart = new Map();
+
+    function formatTHB(n) { return "฿" + n.toLocaleString("th-TH"); }
+
+    function toast(msg) {
+      const area = document.getElementById("toastArea");
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      area.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    function renderMarket(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const list = ITEMS.filter(i =>
+        !q || i.name.toLowerCase().includes(q) || i.game.toLowerCase().includes(q) || i.seller.toLowerCase().includes(q)
+      );
+      const grid = document.getElementById("marketGrid");
+      const empty = document.getElementById("marketEmpty");
+      if (!list.length) {
+        grid.innerHTML = "";
+        empty.hidden = false;
+        return;
+      }
+      empty.hidden = true;
+      grid.innerHTML = list.map(i => `
+        <article class="card">
+          <div class="card-art">
+            <span class="rarity">${i.rarity}</span>
+            <span aria-hidden="true">${i.icon}</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">${i.name}</h3>
+            <div class="card-seller">${i.game} · ${i.seller}</div>
+            <div class="card-price">${formatTHB(i.price)}</div>
+            <div class="card-actions">
+              <button class="btn btn-primary" type="button" onclick="addToCart('${i.id}')">ใส่ตะกร้า</button>
+              <button class="btn btn-ghost" type="button" onclick="toast('เปิดแชทต่อรองกับ ${i.seller} แล้ว')">ทักแชท</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderFeed() {
+      document.getElementById("feedList").innerHTML = POSTS.map(p => `
+        <article class="post">
+          <div class="post-head">
+            <div class="avatar">${p.initials}</div>
+            <div>
+              <strong>${p.author}</strong>
+              <div class="post-meta">${p.time}</div>
+            </div>
+          </div>
+          <p>${p.text}</p>
+          <div class="post-actions">
+            <button class="btn btn-ghost like-btn ${p.liked ? "liked" : ""}" type="button" onclick="toggleLike('${p.id}')">
+              ${p.liked ? "♥" : "♡"} ${p.likes}
+            </button>
+            <button class="btn btn-ghost" type="button" onclick="toast('เปิดช่องแชทกับ ${p.author} แล้ว')">ทักแชท</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function toggleLike(id) {
+      const p = POSTS.find(x => x.id === id);
+      if (!p) return;
+      p.liked = !p.liked;
+      p.likes += p.liked ? 1 : -1;
+      renderFeed();
+    }
+
+    function addToCart(id) {
+      cart.set(id, (cart.get(id) || 0) + 1);
+      updateCartUI();
+      toast("เพิ่มไอเทมลงตะกร้าแล้ว");
+    }
+
+    function changeQty(id, delta) {
+      const next = (cart.get(id) || 0) + delta;
+      if (next <= 0) cart.delete(id);
+      else cart.set(id, next);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      let count = 0, total = 0;
+      const box = document.getElementById("cartItems");
+      if (!cart.size) {
+        box.innerHTML = `<div class="empty"><h3>ตะกร้ายังว่างอยู่</h3><p>เลือกไอเทมที่ชอบจากตลาดเพื่อเริ่มสั่งซื้อ</p></div>`;
+      } else {
+        box.innerHTML = Array.from(cart.entries()).map(([id, qty]) => {
+          const item = ITEMS.find(i => i.id === id);
+          count += qty; total += item.price * qty;
+          return `
+            <div class="cart-item">
+              <div>
+                <strong>${item.name}</strong>
+                <div style="color:var(--muted); font-size:0.85rem;">${formatTHB(item.price)}</div>
+              </div>
+              <div class="stepper">
+                <button type="button" aria-label="ลดจำนวน" onclick="changeQty('${id}', -1)">-</button>
+                <span>${qty}</span>
+                <button type="button" aria-label="เพิ่มจำนวน" onclick="changeQty('${id}', 1)">+</button>
+              </div>
+            </div>`;
+        }).join("");
+      }
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartTotal").textContent = formatTHB(total);
+    }
+
+    function checkout() {
+      if (!cart.size) { toast("ยังไม่มีสินค้าในตะกร้า"); return; }
+      cart.clear();
+      updateCartUI();
+      closeCart();
+      toast("สร้างคำสั่งซื้อตัวอย่างสำเร็จ! ขอบคุณที่ใช้บริการ");
+    }
+
+    function openCart() { document.getElementById("cartScrim").classList.add("open"); }
+    function closeCart() { document.getElementById("cartScrim").classList.remove("open"); }
+    function openLogin() { document.getElementById("loginScrim").classList.add("open"); }
+    function closeLogin() { document.getElementById("loginScrim").classList.remove("open"); }
+
+    document.getElementById("cartOpenBtn").onclick = openCart;
+    document.getElementById("loginOpenBtn").onclick = openLogin;
+    document.getElementById("cartScrim").onclick = e => { if (e.target.id === "cartScrim") closeCart(); };
+    document.getElementById("loginScrim").onclick = e => { if (e.target.id === "loginScrim") closeLogin(); };
+
+    // Tabs
+    function switchTab(name) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.setAttribute("aria-selected", btn.dataset.tab === name ? "true" : "false");
+      });
+      ["market", "feed", "leaderboard"].forEach(k => {
+        document.getElementById("panel-" + k).hidden = k !== name;
+      });
+    }
+    document.querySelectorAll(".tab-btn").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+    document.getElementById("heroFeedBtn").onclick = () => { switchTab("feed"); document.getElementById("catalog").scrollIntoView(); };
+
+    // Search
+    const searchInput = document.getElementById("searchInput");
+    const clearBtn = document.getElementById("clearSearch");
+    searchInput.addEventListener("input", () => {
+      clearBtn.style.display = searchInput.value ? "block" : "none";
+      renderMarket(searchInput.value);
+    });
+    clearBtn.onclick = () => { searchInput.value = ""; clearBtn.style.display = "none"; renderMarket(""); searchInput.focus(); };
+
+    // Password toggle
+    const pwInput = document.getElementById("pwInput");
+    const pwToggle = document.getElementById("pwToggle");
+    pwToggle.onclick = () => {
+      const show = pwInput.type === "password";
+      pwInput.type = show ? "text" : "password";
+      pwToggle.setAttribute("aria-pressed", String(show));
+    };
+
+    // Inline validation on blur/submit (not first keystroke)
+    const emailInput = document.getElementById("emailInput");
+    function validateEmail() {
+      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
+      document.getElementById("emailError").textContent = ok ? "" : "กรุณากรอกอีเมลให้ถูกต้อง";
+      return ok;
+    }
+    function validatePw() {
+      const ok = pwInput.value.length >= 6;
+      document.getElementById("pwError").textContent = ok ? "" : "รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร";
+      return ok;
+    }
+    emailInput.onblur = validateEmail;
+    pwInput.onblur = validatePw;
+    document.getElementById("loginForm").onsubmit = e => {
+      e.preventDefault();
+      if (validateEmail() & validatePw()) {
+        closeLogin();
+        toast("เข้าสู่ระบบตัวอย่างสำเร็จ");
+      }
+    };
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") { closeCart(); closeLogin(); }
+    });
+
+    renderMarket();
+    renderFeed();
+    updateCartUI();
+  </script>
+</body>
+</html>
