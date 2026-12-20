@@ -53,6 +53,10 @@ Ask first. Fit the product. Never drop a must-have. Architect clearly. Open the 
 8. **Full System Handoff Report:**
    - Explain the entire system clearly (architecture, files, data flow, key functions, bugs fixed, code reduced, and next steps) so the user can maintain it themselves or hand it cleanly to any other AI.
 
+9. **Multi-Domain Architecture Coverage (beyond websites):**
+   - When the project is a mobile app, desktop app, game, backend/API, database pipeline, AI/agent system, CLI tool, bot, or IoT project, read `references/domains-and-architectures.md` first and apply that domain's stack, core concerns, failure modes, and must-have gates alongside the UI catalog when a UI exists.
+
+
 
 
 ## Files
