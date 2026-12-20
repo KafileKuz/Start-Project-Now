@@ -33,6 +33,27 @@ Ask first. Fit the product. Never drop a must-have. Architect clearly. Open the 
      2. Are any parts missing or placed awkwardly?
      3. What should be adjusted before we lock this version?
 
+5. **Language / Stack Question at Kickoff:**
+   - In Round 0, ask which programming language / framework the user wants to start with.
+   - If the user is unsure, recommend the simplest fit with a 1-line reason (never leave them guessing).
+
+6. **Code Efficiency & Anti-Bloat (save user credits):**
+   - Work thoughtfully, not rushed. Before writing verbose code (e.g., 300 lines where 80 clean lines work), stop and simplify.
+   - Check for reusable helpers, native browser features, and shorter data-driven patterns to avoid wasting tokens/credits.
+   - Only skip the refactor/simplification review when the user explicitly says the task is urgent.
+
+7. **Two-Phase Delivery Protocol:**
+   - **Phase 1 — Draft & Verify:** Build the working draft, check layout/states, open live preview, show the Part Mapping Table, and explain how the system works so the user (or another AI) can continue building it.
+   - **Phase 2 — Multi-Role Deep Polish (Engineer + Designer + Bug Hunter):**
+     - Return to review the draft critically: *"Is this truly good enough? Are there cheap emojis or sloppy layouts? Any hidden bugs, edge cases, or bloated code?"*
+     - Research better patterns/libraries when needed to elevate the result above average.
+     - When the environment supports subagents, dispatch parallel specialist reviews (bug/security hunter, UX/visual designer, performance/code-efficiency engineer).
+     - Fix every bug, vulnerability, performance bottleneck, and visual weakness found.
+
+8. **Full System Handoff Report:**
+   - Explain the entire system clearly (architecture, files, data flow, key functions, bugs fixed, code reduced, and next steps) so the user can maintain it themselves or hand it cleanly to any other AI.
+
+
 
 ## Files
 | File | Read it when |
