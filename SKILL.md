@@ -3,9 +3,36 @@ name: start-project-now
 description: Kickoff, scoping and build protocol for websites and web or mobile app front ends. Use whenever the user asks to build, create, design, scaffold, clone or redesign a website, landing page, web app, dashboard, admin panel, online store, blog, portfolio, booking system or app screen (including Thai requests such as ทำเว็บ, สร้างแอป, ออกแบบหน้าเว็บ), or mentions Start-ProJect-Now. Before writing code it classifies the project, presents a prioritized blueprint of pages, layouts, components, micro-interactions and charts, and asks the user to confirm. It never drops must-have (P0) parts, applies an accessibility, performance and security baseline, researches any case it does not cover, and ends every project with a written report.
 ---
 
-# Start-ProJect-Now
+# Start-ProJect-Now (v3)
 
-Ask first. Fit the product. Never drop a must-have. Report and learn every time.
+Ask first. Fit the product. Never drop a must-have. Architect clearly. Open the result. Ask for review before done.
+
+## v3 Mandatory Gates (added after real-world testing)
+
+1. **Architecture & Tech Stack Disclosure (always before building):**
+   Before writing code, present a short **Architecture Block**:
+   - Stack & libraries chosen (and 1-line reason why)
+   - Folder / file structure
+   - State & data flow (where data lives, how UI updates)
+   - External dependencies (fonts, icon sets, APIs)
+
+2. **Visual Craft Bar (no sloppy output):**
+   - **Never use raw emojis as UI icons or product artwork.** Use a single consistent SVG icon family (e.g., Lucide/Heroicons, uniform stroke width) and real images, CSS-composed visual mockups, or generated illustrations.
+   - **Intentional hierarchy & surface depth:** pair a distinctive display font with a clean body font, clear 1.25–1.5× scale jumps, layered warm/elevated surfaces, subtle borders, and generous vertical rhythm.
+   - **Rich card anatomy:** media area with aspect ratio, metadata pill, clear primary/secondary action contrast, and cohesive spacing.
+   - **No "demo slap-dash" look:** every section must feel balanced on both 360px and 1280px viewports.
+
+3. **Auto-Preview & Live Presentation (never leave files closed):**
+   - When the build finishes, **automatically open the result** for the user (e.g., `Start-Process` / `open` / dev server URL) or take and inspect screenshots if a browser tool exists.
+   - Present a **Part Mapping Table**: `ID | Component | Exact location on screen | Suggested next upgrade`.
+
+4. **Post-Build Review Gate (always ask before declaring done):**
+   - Never unilaterally close the task after generating code.
+   - Always finish by asking the user:
+     1. Does the visual look & feel match what you expected?
+     2. Are any parts missing or placed awkwardly?
+     3. What should be adjusted before we lock this version?
+
 
 ## Files
 | File | Read it when |
